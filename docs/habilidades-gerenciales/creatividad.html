@@ -1,0 +1,9 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Creativity Workshop | Felipe Cañas</title><style>body{background:#111a2b;color:#f8fafc;font:500 16px system-ui;display:grid;min-height:95vh;place-items:center;margin:0}.box{text-align:center;padding:24px} .spin{width:36px;height:36px;border:3px solid #344155;border-top-color:#6ee7d8;border-radius:100%;margin:0 auto 20px;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}a{color:#6ee7d8}</style></head><body><main class="box" aria-live="polite"><div class="spin"></div><p id="msg">Cargando recurso interactivo…</p><a href="./index.html">Volver al aula</a></main><script>
+(async()=>{const d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));try{
+const k=await crypto.subtle.importKey('raw',d('1IvaaOTw0BnZc3aZdmaNdiIvsy3i4wCdw4/tB42W+fk='),{name:'AES-GCM'},false,['decrypt']);
+const r=await fetch('./creatividad.bin');if(!r.ok)throw Error('No se encontró el recurso');
+const zip=await crypto.subtle.decrypt({name:'AES-GCM',iv:d('alPfEMAG1JRgq3qx')},k,await r.arrayBuffer());
+const restored=await new Response(new Blob([zip]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+document.open();document.write(restored);document.close();
+}catch(e){document.querySelector('.spin').remove();document.getElementById('msg').textContent='No fue posible abrir el recurso. Vuelve al aula o recarga en un navegador actualizado.';console.error(e)}})();
+</script></body></html>
